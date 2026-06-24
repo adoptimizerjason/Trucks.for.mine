@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tesla Semi — Flowcharts (11x17)</title>
+<style>
+  @page { size: 17in 11in landscape; margin: 0.35in; }
+  @page :first { size: 17in 11in landscape; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1a1a; }
+  body { font-size: 9pt; line-height: 1.3; }
+  .page { width: 17in; height: 10.3in; max-height: 10.3in; padding: 0.35in; page-break-after: always; page-break-inside: avoid; break-inside: avoid; position: relative; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+
+  h1 { font-size: 20pt; margin: 0 0 2pt 0; color: #b00020; letter-spacing: -0.3pt; }
+  h2 { font-size: 11pt; margin: 0 0 6pt 0; padding: 3pt 8pt; background: #1a1a1a; color: #fff; border-radius: 2pt; }
+  h3 { font-size: 10pt; margin: 4pt 0 3pt 0; color: #b00020; }
+  .meta { font-size: 8pt; color: #555; margin-bottom: 8pt; border-bottom: 1.5pt solid #1a1a1a; padding-bottom: 4pt; }
+
+  /* Flow Diagram Styles */
+  .flow-wrap { display: flex; gap: 8pt; }
+  .flow-col { flex: 1; }
+
+  .node {
+    border: 1.5pt solid #1a1a1a;
+    border-radius: 4pt;
+    padding: 5pt 7pt;
+    margin: 0 auto 4pt auto;
+    background: #fff;
+    font-size: 8.5pt;
+    line-height: 1.25;
+    text-align: center;
+    position: relative;
+    max-width: 90%;
+  }
+  .node.start { background: #FFE4B5; font-weight: 700; border-radius: 16pt; }
+  .node.end { background: #87CEEB; font-weight: 700; border-radius: 16pt; }
+  .node.good { background: #d4edda; border-color: #2e7d32; }
+  .node.warn { background: #fff3cd; border-color: #ed6c02; }
+  .node.bad { background: #f8d7da; border-color: #b71c1c; }
+  .node.decision {
+    background: #fff8e1;
+    border-color: #f9a825;
+    transform: rotate(0deg);
+    font-weight: 600;
+    border-style: dashed;
+  }
+  .node strong { display: block; font-size: 9pt; margin-bottom: 2pt; }
+  .node .sub { font-size: 7.5pt; color: #444; }
+
+  .arrow {
+    text-align: center;
+    color: #1a1a1a;
+    font-size: 12pt;
+    line-height: 8pt;
+    margin: -2pt 0 -2pt 0;
+    font-weight: 700;
+  }
+  .arrow-label { font-size: 7pt; color: #b00020; font-weight: 600; }
+
+  .branch {
+    display: flex;
+    gap: 6pt;
+    margin: 2pt 0;
+  }
+  .branch > div { flex: 1; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 8pt; margin-top: 4pt; }
+  th, td { text-align: left; padding: 3pt 5pt; border-bottom: 0.5pt solid #ddd; vertical-align: top; }
+  th { background: #1a1a1a; color: #fff; font-weight: 600; font-size: 7.5pt; }
+  tr:nth-child(even) td { background: #f5f5f5; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10pt; }
+
+  .card {
+    border: 1pt solid #ccc;
+    border-radius: 3pt;
+    padding: 6pt 8pt;
+    background: #fafafa;
+    break-inside: avoid;
+  }
+  .legend {
+    display: flex;
+    gap: 12pt;
+    font-size: 7.5pt;
+    margin-top: 4pt;
+  }
+  .legend-item { display: flex; align-items: center; gap: 4pt; }
+  .legend-swatch {
+    width: 10pt;
+    height: 10pt;
+    border-radius: 2pt;
+    border: 1pt solid #1a1a1a;
+  }
+
+  /* Permitting Gantt-style timeline */
+  .timeline { width: 100%; font-size: 8pt; margin-top: 6pt; }
+  .tl-row { display: flex; align-items: center; margin-bottom: 3pt; }
+  .tl-label { width: 1.8in; padding-right: 6pt; font-weight: 600; }
+  .tl-bar-wrap { flex: 1; height: 14pt; background: #f0f0f0; border-radius: 2pt; position: relative; }
+  .tl-bar {
+    position: absolute;
+    height: 100%;
+    border-radius: 2pt;
+    display: flex;
+    align-items: center;
+    padding: 0 4pt;
+    color: #fff;
+    font-size: 7pt;
+    font-weight: 600;
+  }
+  .tl-axis {
+    display: flex;
+    margin-left: 1.8in;
+    font-size: 7pt;
+    color: #555;
+    border-top: 1pt solid #1a1a1a;
+    padding-top: 2pt;
+  }
+  .tl-axis span { flex: 1; text-align: center; }
+
+  .footer {
+    margin-top: 6pt;
+    padding-top: 4pt;
+    border-top: 1pt solid #1a1a1a;
+    font-size: 7pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+  .small { font-size: 7.5pt; }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========================== PAGE 1: BTM PATHWAY ========================== -->
+<div class="page">
+  <h1>Tesla Semi — CertainTeed Behind-the-Meter Pathway</h1>
+  <div class="meta">
+    Site A · 13500 Blue Diamond Rd · APN 17508501003 (and adjacent) · Clark County NV · Saint-Gobain / CertainTeed Gypsum Mfg Inc · <strong>Prepared by Jason Kerrigan</strong>
+  </div>
+
+  <div class="grid-2">
+    <!-- LEFT: The flow -->
+    <div>
+      <h2>Behind-the-Meter Step-by-Step</h2>
+
+      <div class="node start">START — Identify Saint-Gobain<br/>real-estate / energy contact</div>
+      <div class="arrow">▼</div>
+
+      <div class="node">
+        <strong>1. Sign mutual NDA</strong>
+        <span class="sub">Disclose Tesla Semi project intent</span>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node">
+        <strong>2. Joint site walk</strong>
+        <span class="sub">APN 17508501003 — main plant parcel</span>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node">
+        <strong>3. Licensed EE electrical survey</strong>
+        <span class="sub">Yard sub kVA · incoming MV voltage · spare capacity · transformer nameplates</span>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node decision">
+        <strong>DECISION — Spare capacity?</strong>
+      </div>
+
+      <div class="branch">
+        <div>
+          <div class="arrow-label">≥ 2.4 MW</div>
+          <div class="arrow">▼</div>
+          <div class="node good"><strong>Direct sub-tap</strong></div>
+        </div>
+        <div>
+          <div class="arrow-label">≥ 1.2 MW</div>
+          <div class="arrow">▼</div>
+          <div class="node warn"><strong>Phased</strong><span class="sub">1 post now, 2nd after upgrade</span></div>
+        </div>
+        <div>
+          <div class="arrow-label">&lt; 1.2 MW</div>
+          <div class="arrow">▼</div>
+          <div class="node bad"><strong>Transformer upgrade first</strong><span class="sub">+$200k–$400k</span></div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node">
+        <strong>4. Negotiate Energy Services Agreement</strong>
+        <span class="sub">kWh markup · demand pass-through · easement · 10–20 yr term · outage coverage</span>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node decision">
+        <strong>DECISION — Submetering model</strong>
+      </div>
+
+      <div class="branch">
+        <div>
+          <div class="arrow-label">Path A</div>
+          <div class="arrow">▼</div>
+          <div class="node good">
+            <strong>CertainTeed meter + submeter</strong>
+            <span class="sub">Tesla → S-G → You</span>
+          </div>
+        </div>
+        <div>
+          <div class="arrow-label">Path B</div>
+          <div class="arrow">▼</div>
+          <div class="node">
+            <strong>NV Energy secondary meter</strong>
+            <span class="sub">Direct NV Energy billing</span>
+          </div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node"><strong>5. NV Energy notification</strong><span class="sub">Standby / aggregation tariff review</span></div>
+      <div class="arrow">▼</div>
+      <div class="node"><strong>6. Electrical build</strong><span class="sub">Switchgear · conduit · Tesla cabinet · 2 posts</span></div>
+      <div class="arrow">▼</div>
+      <div class="node"><strong>7. Tesla commissioning</strong></div>
+      <div class="arrow">▼</div>
+      <div class="node end">OPERATIONAL — Megacharger live</div>
+    </div>
+
+    <!-- RIGHT: Cost stack + levers -->
+    <div>
+      <h2>Detailed Cost Stack (BTM Path)</h2>
+      <table>
+        <tr><th>Line Item</th><th class="num">Low</th><th class="num">High</th><th>Who Pays</th></tr>
+        <tr><td>Tesla Megacharger hardware (2 posts)</td><td class="num">$188,000</td><td class="num">$188,000</td><td>You</td></tr>
+        <tr><td>Switchgear + protective relaying</td><td class="num">$80,000</td><td class="num">$150,000</td><td>You</td></tr>
+        <tr><td>Pad-mount transformer (if dedicated)</td><td class="num">$60,000</td><td class="num">$120,000</td><td>You</td></tr>
+        <tr><td>Conduit, cable, civil from yard sub → pad</td><td class="num">$40,000</td><td class="num">$100,000</td><td>You</td></tr>
+        <tr><td>Tesla post foundations + bollards + ADA</td><td class="num">$25,000</td><td class="num">$60,000</td><td>You</td></tr>
+        <tr><td>Submetering / SCADA integration</td><td class="num">$15,000</td><td class="num">$40,000</td><td>You</td></tr>
+        <tr><td>Engineering / permits / inspection</td><td class="num">$30,000</td><td class="num">$80,000</td><td>You</td></tr>
+        <tr><td>Saint-Gobain easement / lease setup fee</td><td class="num">$0</td><td class="num">$50,000</td><td>You → S-G</td></tr>
+        <tr style="font-weight:700; background:#FFE4B5;"><td>TOTAL CAPEX</td><td class="num">$438,000</td><td class="num">$788,000</td><td>—</td></tr>
+        <tr style="font-weight:700; background:#d4edda;"><td>SAVINGS vs virgin-site MV extension ($1.5M–$3.1M)</td><td class="num" colspan="3">$1.0M – $2.3M</td></tr>
+      </table>
+
+      <h2 style="margin-top:8pt;">Saint-Gobain Negotiation Levers</h2>
+      <table>
+        <tr><th>What You Offer</th><th>Why They Care</th></tr>
+        <tr><td>Fixed kWh markup (e.g., +$0.02/kWh)</td><td>Pure margin on existing infrastructure</td></tr>
+        <tr><td>Site host / land rent</td><td>Recurring revenue on under-used acreage</td></tr>
+        <tr><td>Reciprocal: Tesla Megapack as plant peak shaver</td><td>Reduces <em>their</em> demand charges</td></tr>
+        <tr><td>Solar canopy option on plant parking</td><td>ESG / Scope 2 reduction story</td></tr>
+        <tr><td>Branding rights / sustainability PR</td><td>Free marketing for "green plant" narrative</td></tr>
+        <tr><td>Co-located Tesla Semi service for inbound logistics</td><td>Decarbonizes plant truck fleet</td></tr>
+      </table>
+
+      <h2 style="margin-top:8pt;">Critical Checks Before Signing</h2>
+      <div class="card small">
+        <strong>1. Plant outage coverage:</strong> If CertainTeed plant goes down for maintenance, who provides backup power to your Megacharger? Battery + ATS, or fail-open to NV Energy?<br/>
+        <strong>2. Standby tariff exposure:</strong> NV Energy may treat aggregated load behind one meter as standby — confirm tariff implications.<br/>
+        <strong>3. Submeter accuracy class:</strong> Revenue-grade Class 0.2 or 0.5 required for accurate billing.<br/>
+        <strong>4. Title V air permit:</strong> Adding a charger doesn't trigger air permit, but confirm with Clark Co DAQ that construction does not require disturbance permit.<br/>
+        <strong>5. Term & termination:</strong> What happens if Saint-Gobain sells the plant? Survivability clause is critical.
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><div class="legend-swatch" style="background:#FFE4B5;"></div>Start / decision</div>
+        <div class="legend-item"><div class="legend-swatch" style="background:#d4edda; border-color:#2e7d32;"></div>Best path</div>
+        <div class="legend-item"><div class="legend-swatch" style="background:#fff3cd; border-color:#ed6c02;"></div>Acceptable / phased</div>
+        <div class="legend-item"><div class="legend-swatch" style="background:#f8d7da; border-color:#b71c1c;"></div>Cost / friction</div>
+        <div class="legend-item"><div class="legend-swatch" style="background:#87CEEB;"></div>Operational</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Tesla Semi Site Feasibility · Page 1 — CertainTeed Behind-the-Meter Pathway</span>
+    <span><strong>Prepared by Jason Kerrigan</strong> · 2026-06-24 · Confidential working draft</span>
+  </div>
+</div>
+
+<!-- ========================== PAGE 2: PERMITTING COMPARISON ========================== -->
+<div class="page">
+  <h1>Tesla Semi — Permitting Flow: Clark County NV vs Kern County CA</h1>
+  <div class="meta">
+    Site A (Las Vegas / CC Redrock jurisdiction) vs Site B (McFarland / Kern County) · Decision flow + side-by-side comparison + timeline · <strong>Prepared by Jason Kerrigan</strong>
+  </div>
+
+  <div class="grid-2">
+    <!-- LEFT: CLARK COUNTY -->
+    <div>
+      <h2>SITE A — Clark County NV (CC Redrock)</h2>
+
+      <div class="node start">Pre-application meeting<br/><span class="sub">Clark Co Comprehensive Planning · 500 S Grand Central Pkwy</span></div>
+      <div class="arrow">▼</div>
+
+      <div class="node decision"><strong>Use already industrial on chosen APN?</strong></div>
+
+      <div class="branch">
+        <div>
+          <div class="arrow-label">YES (CertainTeed parcel)</div>
+          <div class="arrow">▼</div>
+          <div class="node good"><strong>Use by right</strong><span class="sub">NO Conditional Use Permit</span></div>
+        </div>
+        <div>
+          <div class="arrow-label">NO (Gypsum Resources land)</div>
+          <div class="arrow">▼</div>
+          <div class="node bad"><strong>Conditional Use Permit required</strong><span class="sub">Public hearing · 30–60 days</span></div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node decision"><strong>Scenic byway or BLM-adjacent?</strong></div>
+
+      <div class="branch">
+        <div>
+          <div class="arrow-label">YES</div>
+          <div class="arrow">▼</div>
+          <div class="node warn"><strong>Red Rock Design Overlay</strong><span class="sub">+ BLM coord. if NCA-adjacent · +60–120 days</span></div>
+        </div>
+        <div>
+          <div class="arrow-label">NO</div>
+          <div class="arrow">▼</div>
+          <div class="node good"><strong>Skip overlay</strong></div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node"><strong>Electrical permit</strong><span class="sub">Clark Co Building Dept</span></div>
+      <div class="arrow">▼</div>
+      <div class="node"><strong>Contractor / installer</strong><span class="sub">NV State Contractors Board + EVITP cert</span></div>
+      <div class="arrow">▼</div>
+      <div class="node"><strong>Air Quality construction review</strong><span class="sub">Clark Co DAQ (construction only)</span></div>
+      <div class="arrow">▼</div>
+      <div class="node"><strong>NV Energy interconnection sign-off</strong></div>
+      <div class="arrow">▼</div>
+      <div class="node end">SITE A OPERATIONAL</div>
+    </div>
+
+    <!-- RIGHT: KERN COUNTY -->
+    <div>
+      <h2>SITE B — Kern County / McFarland CA</h2>
+
+      <div class="node start">Pre-application meeting<br/><span class="sub">McFarland Planning Dept · 401 W Kern Ave · (661) 792-3091</span></div>
+      <div class="arrow">▼</div>
+
+      <div class="node decision"><strong>M-1 or M-2 zoning?</strong></div>
+
+      <div class="branch">
+        <div>
+          <div class="arrow-label">YES</div>
+          <div class="arrow">▼</div>
+          <div class="node good"><strong>USE BY RIGHT</strong><span class="sub">AB 1236 streamlining applies</span></div>
+        </div>
+        <div>
+          <div class="arrow-label">NO</div>
+          <div class="arrow">▼</div>
+          <div class="node bad"><strong>Zoning amendment</strong><span class="sub">~6 months</span></div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node"><strong>Single ministerial permit application</strong></div>
+      <div class="arrow">▼</div>
+      <div class="node good">
+        <strong>Statutory review clock</strong>
+        <span class="sub">1–25 stations: 5 days complete / 20 days approve · 26+: 10 / 40</span>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="node">
+        <strong>Building official review</strong>
+        <span class="sub">Health + safety ONLY · No discretionary planning review</span>
+      </div>
+      <div class="arrow">▼</div>
+      <div class="node"><strong>Electrical permit</strong><span class="sub">+ CSLB C-10 / EVITP installer</span></div>
+      <div class="arrow">▼</div>
+
+      <div class="node decision"><strong>CEQA exempt?</strong></div>
+
+      <div class="branch">
+        <div>
+          <div class="arrow-label">YES (Class 1 or 3 categorical)</div>
+          <div class="arrow">▼</div>
+          <div class="node good"><strong>No environmental review</strong></div>
+        </div>
+        <div>
+          <div class="arrow-label">NO</div>
+          <div class="arrow">▼</div>
+          <div class="node warn"><strong>Initial Study / Negative Declaration</strong></div>
+        </div>
+      </div>
+      <div class="arrow">▼</div>
+
+      <div class="node"><strong>PG&amp;E interconnection sign-off</strong></div>
+      <div class="arrow">▼</div>
+      <div class="node end">SITE B OPERATIONAL</div>
+    </div>
+  </div>
+
+  <!-- Comparison table + timeline -->
+  <div style="margin-top: 8pt;">
+    <h2>Side-by-Side Comparison</h2>
+    <table>
+      <tr><th>Topic</th><th>Clark County (Site A)</th><th>Kern County / McFarland (Site B)</th></tr>
+      <tr><td>Streamlined EV permitting law</td><td>No state mandate — discretionary</td><td><strong>YES — AB 1236 / AB 970 binding</strong></td></tr>
+      <tr><td>Decision timeline (industrial-zoned)</td><td>60–180 days typical</td><td><strong>20–40 days statutory max</strong></td></tr>
+      <tr><td>Conditional use permit</td><td>Required if not industrial</td><td>NOT permitted under AB 1236</td></tr>
+      <tr><td>Scenic / overlay review</td><td>Red Rock Overlay possible (+60–120 d)</td><td>None</td></tr>
+      <tr><td>Environmental review</td><td>DAQ construction review only</td><td>Typically categorically exempt</td></tr>
+      <tr><td>Public hearing risk</td><td>Yes if CUP triggered</td><td><strong>NO</strong> — health/safety only</td></tr>
+      <tr><td>Utility interconnection</td><td>NV Energy load study + service agreement</td><td>PG&amp;E Rule 16/29 + EV Fleet make-ready</td></tr>
+      <tr><td>Typical permit + fee cost</td><td>$8k–$45k depending on scope</td><td>$3k–$15k (CA fee cap)</td></tr>
+      <tr style="background:#d4edda; font-weight:700;"><td>Best-case timeline</td><td>~4 months</td><td>~6 weeks</td></tr>
+      <tr style="background:#f8d7da; font-weight:700;"><td>Worst-case timeline</td><td>~12 months (CUP + scenic + appeal)</td><td>~4 months (CEQA initial study)</td></tr>
+    </table>
+  </div>
+
+  <div style="margin-top: 8pt;">
+    <h2>Visual Timeline</h2>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-label">Site A — Best case</div>
+        <div class="tl-bar-wrap"><div class="tl-bar" style="left:0%; width:30%; background:#2e7d32;">~4 months</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Site A — Worst case</div>
+        <div class="tl-bar-wrap"><div class="tl-bar" style="left:0%; width:90%; background:#b71c1c;">~12 months (CUP + Scenic Overlay)</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Site B — Best case</div>
+        <div class="tl-bar-wrap"><div class="tl-bar" style="left:0%; width:11%; background:#2e7d32;">~6 wks</div></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-label">Site B — Worst case</div>
+        <div class="tl-bar-wrap"><div class="tl-bar" style="left:0%; width:30%; background:#ed6c02;">~4 months</div></div>
+      </div>
+      <div class="tl-axis">
+        <span>Mo 0</span><span>Mo 2</span><span>Mo 4</span><span>Mo 6</span><span>Mo 8</span><span>Mo 10</span><span>Mo 12</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:8pt;">
+    <div class="card">
+      <h3>Key Insight #1</h3>
+      <div class="small">McFarland is dramatically faster. If equal capital, build Site B first — energized 4–6 months sooner than Site A.</div>
+    </div>
+    <div class="card">
+      <h3>Key Insight #2</h3>
+      <div class="small">Site A's biggest risk is the Red Rock scenic overlay. Picking a CertainTeed parcel that's already developed industrial likely avoids it entirely.</div>
+    </div>
+    <div class="card">
+      <h3>Key Insight #3</h3>
+      <div class="small">PG&amp;E EV Fleet is the long pole at Site B. Permit done in 20 days, utility make-ready takes 4 months. <strong>Apply by 6/30/2026.</strong></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Tesla Semi Site Feasibility · Page 2 — Permitting Flow Comparison</span>
+    <span><strong>Prepared by Jason Kerrigan</strong> · 2026-06-24 · Confidential working draft</span>
+  </div>
+</div>
+
+</body>
+</html>

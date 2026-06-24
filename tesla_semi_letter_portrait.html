@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tesla Semi Site Feasibility — Letter Portrait</title>
+<style>
+  @page { size: 8.5in 11in; margin: 0.6in; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #1a1a1a; }
+  body { font-size: 10pt; line-height: 1.35; }
+  h1 { font-size: 22pt; margin: 0 0 4pt 0; color: #b00020; letter-spacing: -0.3pt; }
+  h2 { font-size: 13pt; margin: 14pt 0 6pt 0; padding: 4pt 8pt; background: #1a1a1a; color: #fff; border-radius: 2pt; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 8pt 0 4pt 0; color: #b00020; border-bottom: 1pt solid #b00020; padding-bottom: 2pt; page-break-after: avoid; }
+  .meta { font-size: 8.5pt; color: #555; margin-bottom: 14pt; border-bottom: 2pt solid #1a1a1a; padding-bottom: 6pt; }
+  .meta strong { color: #b00020; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 4pt 0 8pt 0; page-break-inside: avoid; }
+  th, td { text-align: left; padding: 4pt 6pt; border-bottom: 0.5pt solid #ddd; vertical-align: top; }
+  th { background: #1a1a1a; color: #fff; font-weight: 600; font-size: 8pt; }
+  tr:nth-child(even) td { background: #f5f5f5; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1pt 6pt; border-radius: 8pt; font-size: 7.5pt; font-weight: 600; color: #fff; }
+  .pill-best { background: #2e7d32; }
+  .pill-strong { background: #558b2f; }
+  .pill-mod { background: #ed6c02; }
+  .pill-weak { background: #b71c1c; }
+  .callout { border-left: 4pt solid #b00020; background: #fff4f4; padding: 6pt 10pt; margin: 8pt 0; font-size: 9pt; border-radius: 0 3pt 3pt 0; page-break-inside: avoid; }
+  .callout-warn { border-left-color: #ed6c02; background: #fff8f0; }
+  .callout-good { border-left-color: #2e7d32; background: #f1f8f1; }
+  ul, ol { margin: 4pt 0 8pt 18pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+  .footer { margin-top: 14pt; padding-top: 6pt; border-top: 1pt solid #1a1a1a; font-size: 7.5pt; color: #555; display: flex; justify-content: space-between; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; page-break-inside: avoid; }
+  .card { border: 1pt solid #ccc; border-radius: 3pt; padding: 8pt 10pt; background: #fafafa; page-break-inside: avoid; }
+  .kpi { display: flex; justify-content: space-between; padding: 4pt 0; border-bottom: 0.5pt dotted #aaa; }
+  .kpi-val { font-size: 16pt; font-weight: 700; color: #b00020; font-variant-numeric: tabular-nums; }
+  .kpi-lbl { font-size: 9pt; color: #444; max-width: 60%; }
+  .page-break { page-break-before: always; }
+  .checkbox { display: inline-block; width: 9pt; height: 9pt; border: 1pt solid #1a1a1a; margin-right: 5pt; vertical-align: middle; }
+  @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+
+<!-- ========== PAGE 1: EXECUTIVE SUMMARY ========== -->
+<h1>Tesla Semi Site Feasibility</h1>
+<div class="meta">
+  <strong>Prepared by Jason Kerrigan</strong> · June 24, 2026 · Confidential working draft<br/>
+  Sites: Blue Diamond NV (CertainTeed complex) · McFarland CA (Whisler Rd)
+</div>
+
+<h2>Executive Summary</h2>
+<p>This analysis evaluates two industrial sites for the deployment of Tesla Semi <strong>Megacharger</strong> (1.2 MW per post) and <strong>Basecharger</strong> (125 kW) infrastructure. Both sites are tied to the Gypsum Resources / CertainTeed corporate orbit and have favorable industrial-use characteristics. The principal cost lever for Site A is whether the deployment can tap into the existing CertainTeed plant electrical service (a ~$1M swing). For Site B, the principal time-sensitive action is securing a place on the PG&amp;E EV Fleet waitlist before <strong>June 30, 2026</strong>.</p>
+
+<div class="callout callout-warn">
+  <strong>⏰ Time-critical:</strong> PG&amp;E EV Fleet program waitlist closes <strong>June 30, 2026</strong> (6 days from this report). Application is free and preserves utility-funded make-ready optionality for Site B.
+</div>
+
+<h2>Headline Numbers</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="kpi"><span class="kpi-lbl">Megacharger peak (per post)</span><span class="kpi-val">1.2 MW</span></div>
+    <div class="kpi"><span class="kpi-lbl">2-post site = avg homes' draw</span><span class="kpi-val">~2,000</span></div>
+    <div class="kpi"><span class="kpi-lbl">30-min charge = home-days delivered</span><span class="kpi-val">~20</span></div>
+    <div class="kpi"><span class="kpi-lbl">Annual energy (2 posts, 20% duty)</span><span class="kpi-val">4.2 GWh</span></div>
+  </div>
+  <div class="card">
+    <div class="kpi"><span class="kpi-lbl">Megacharger hardware (2 posts)</span><span class="kpi-val">$188K</span></div>
+    <div class="kpi"><span class="kpi-lbl">Basecharger hardware (each)</span><span class="kpi-val">$40K</span></div>
+    <div class="kpi"><span class="kpi-lbl">Site A range (CertainTeed tap)</span><span class="kpi-val">$438K–$1.7M</span></div>
+    <div class="kpi"><span class="kpi-lbl">Site B range (PG&amp;E EV Fleet)</span><span class="kpi-val">$700K–$1.5M</span></div>
+  </div>
+</div>
+
+<!-- ========== PAGE 2: SITE A ========== -->
+<div class="page-break"></div>
+<h1>Site A — Blue Diamond / NV-159, Las Vegas</h1>
+<div class="meta">CertainTeed gypsum complex · Clark County "CC Redrock" jurisdiction · NV Energy · 11 parcels / ~367 acres total</div>
+
+<h2>Parcel Inventory</h2>
+<table>
+  <tr><th>APN</th><th>Owner</th><th class="num">Acres</th><th>Suitability</th></tr>
+  <tr><td>17508501003</td><td>CertainTeed Gypsum Mfg Inc</td><td class="num">74.4</td><td><span class="pill pill-best">BEST</span> Main plant — MV service on site since 1942</td></tr>
+  <tr><td>17504000002</td><td>CertainTeed Gypsum Mfg Inc</td><td class="num">10.0</td><td><span class="pill pill-best">BEST</span> Adjacent to plant — shares utility infra</td></tr>
+  <tr><td>17505801002</td><td>CertainTeed Gypsum Mfg Inc</td><td class="num">40.0</td><td><span class="pill pill-strong">STRONG</span> Buffer land — solar + battery</td></tr>
+  <tr><td>17508601001</td><td>Satico Bay LLC Series 13500 Blue Diamond</td><td class="num">27.4</td><td><span class="pill pill-strong">STRONG</span> 2024 purchase, plant-adjacent</td></tr>
+  <tr><td>17507601003</td><td>Gypsum Resources LLC</td><td class="num">18.9</td><td><span class="pill pill-mod">MODERATE</span> Litigation history</td></tr>
+  <tr><td>17507601005</td><td>Gypsum Resources LLC</td><td class="num">16.3</td><td><span class="pill pill-mod">MODERATE</span></td></tr>
+  <tr><td>17508201002</td><td>Gypsum Resources LLC</td><td class="num">24.1</td><td><span class="pill pill-mod">MODERATE</span></td></tr>
+  <tr><td>17508601002</td><td>Gypsum Resources LLC</td><td class="num">9.0</td><td><span class="pill pill-mod">MODERATE</span></td></tr>
+  <tr><td>17508701002</td><td>Gypsum Resources X LLC</td><td class="num">77.0</td><td><span class="pill pill-mod">MODERATE</span> Largest GR parcel</td></tr>
+  <tr><td>17509000004</td><td>Red Rock Memorial Park LLC</td><td class="num">36.6</td><td><span class="pill pill-weak">WEAK</span> Planned cemetery use</td></tr>
+  <tr><td>17509000005</td><td>Red Rock Memorial Park LLC</td><td class="num">34.1</td><td><span class="pill pill-weak">WEAK</span> Planned cemetery use</td></tr>
+</table>
+
+<h2>Power Availability</h2>
+<div class="callout callout-good">
+  <strong>YES — power in reach.</strong> The CertainTeed wallboard plant operates 7 calciners, 6 dryers, 2 paper heaters, and a mill — typically a <strong>6–10 MW electrical load</strong>. A 2.4 MW Megacharger pair would be ~25–30% of existing plant draw. Primary medium-voltage service is virtually guaranteed on the CertainTeed parcels.
+</div>
+
+<h3>Three Pathways for Tapping Power</h3>
+<table>
+  <tr><th>Pathway</th><th class="num">Utility-side cost</th></tr>
+  <tr><td>1. Behind-the-meter sub-tap (CertainTeed)</td><td class="num">$100K – $300K</td></tr>
+  <tr><td>2. New NV Energy drop on adjacent parcel</td><td class="num">$200K – $600K</td></tr>
+  <tr><td>3. Virgin-site MV extension (worst case)</td><td class="num">$500K – $2.5M</td></tr>
+</table>
+
+<!-- ========== PAGE 3: SITE B ========== -->
+<div class="page-break"></div>
+<h1>Site B — 32101 Whisler Rd, McFarland CA</h1>
+<div class="meta">APN 060-251-25-00-1 · Kern County / City of McFarland · M-1/M-2 industrial · PG&amp;E · 6,000 sqft, built 1965</div>
+
+<h2>Snapshot</h2>
+<ul>
+  <li>Owner of record: Smith Family Trust; operating tenant: <strong>Gypsum Resources / McFarland Depot</strong></li>
+  <li>Listed in the <strong>Kern EV Charging Station Blueprint</strong> as shovel-ready</li>
+  <li>California state-streamlined EV permitting under <strong>AB 1236 / AB 970</strong> — 20-day decision window</li>
+  <li>Eligible for <strong>PG&amp;E EV Fleet</strong> program (utility-funded make-ready: transformer, conduit, panels at no cost to enrolled customers)</li>
+</ul>
+
+<h2>Permitting Comparison</h2>
+<table>
+  <tr><th>Topic</th><th>Clark County (Site A)</th><th>Kern County (Site B)</th></tr>
+  <tr><td>Streamlined EV permitting law</td><td>No state mandate — discretionary</td><td><strong>YES — AB 1236/970 binding</strong></td></tr>
+  <tr><td>Decision timeline (industrial)</td><td>60–180 days typical</td><td><strong>20–40 days statutory</strong></td></tr>
+  <tr><td>Conditional Use Permit</td><td>Required if not industrial</td><td>NOT permitted under AB 1236</td></tr>
+  <tr><td>Scenic / overlay review</td><td>Red Rock Overlay possible (+60–120 d)</td><td>None</td></tr>
+  <tr><td>Public hearing risk</td><td>Yes if CUP triggered</td><td><strong>NO</strong> — health/safety only</td></tr>
+  <tr style="background:#d4edda; font-weight:700;"><td>Best-case timeline</td><td>~4 months</td><td>~6 weeks</td></tr>
+  <tr style="background:#f8d7da; font-weight:700;"><td>Worst-case timeline</td><td>~12 months</td><td>~4 months</td></tr>
+</table>
+
+<h2>Key Contacts</h2>
+<table>
+  <tr><th>Agency</th><th>Contact</th></tr>
+  <tr><td>NV Energy EV team</td><td>EV@nvenergy.com</td></tr>
+  <tr><td>NV Energy Builder Services</td><td>(702) 402-2900</td></tr>
+  <tr><td>PG&amp;E EV Fleet Advisory</td><td>EVFleetAdvisoryServices@pge.com</td></tr>
+  <tr><td>PG&amp;E Business New Service</td><td>1-877-743-7782</td></tr>
+  <tr><td>McFarland Planning Dept</td><td>(661) 792-3091 · 401 W Kern Ave</td></tr>
+  <tr><td>Tesla Semi Charging for Business</td><td>tesla.com/semi-charger-for-business/get</td></tr>
+  <tr><td>CALeVIP (hardware grants)</td><td>calevip.org</td></tr>
+</table>
+
+<!-- ========== PAGE 4: ACTION CHECKLIST ========== -->
+<div class="page-break"></div>
+<h1>This-Week Action Checklist</h1>
+<div class="meta">Prioritized actions, top-down. Items 1–3 are time-critical.</div>
+
+<h2>Top Priority (this week)</h2>
+<p><span class="checkbox"></span> <strong>Submit PG&amp;E EV Fleet waitlist application for Site B</strong> — energyinsight.pge.com/EVFleet · deadline <strong>June 30, 2026</strong></p>
+<p><span class="checkbox"></span> <strong>Confirm which Blue Diamond parcels you control or can access</strong> — critical for choosing the BTM pathway</p>
+<p><span class="checkbox"></span> <strong>Verify Whisler Rd lease / ownership arrangement</strong> for Site B</p>
+
+<h2>Outreach</h2>
+<p><span class="checkbox"></span> Email NV Energy EV team: EV@nvenergy.com — Site A inquiry</p>
+<p><span class="checkbox"></span> Phone NV Energy Builder Services: (702) 402-2900 — ask for commercial coordinator</p>
+<p><span class="checkbox"></span> Email PG&amp;E EV Fleet Advisory: EVFleetAdvisoryServices@pge.com</p>
+<p><span class="checkbox"></span> Identify Saint-Gobain / CertainTeed real estate or operations contact for behind-the-meter discussion</p>
+<p><span class="checkbox"></span> Submit Tesla Semi Charging for Business order form for both sites (minimum 2 posts/site)</p>
+
+<h2>Diligence</h2>
+<p><span class="checkbox"></span> Pull Clark County Assessor parcel maps for all 11 Blue Diamond APNs</p>
+<p><span class="checkbox"></span> Phone McFarland Planning Dept (661) 792-3091 — confirm M-1/M-2 zoning</p>
+<p><span class="checkbox"></span> Schedule licensed EE site walk at Site A to inventory existing yard substation and transformer ratings</p>
+<p><span class="checkbox"></span> Check CALeVIP (calevip.org) for active Central Valley funding rounds</p>
+<p><span class="checkbox"></span> Confirm whether Gypsum Resources at McFarland is corporate sibling of Blue Diamond Gypsum Resources LLC</p>
+
+<h2>Key Insights to Remember</h2>
+<div class="callout">
+  <strong>Insight #1 — McFarland is dramatically faster.</strong> If capital is equal, build Site B first — energized 4–6 months ahead of Site A under streamlined CA permitting.
+</div>
+<div class="callout">
+  <strong>Insight #2 — Site A's biggest risk is the Red Rock scenic overlay.</strong> Picking a CertainTeed parcel where industrial use is already established likely avoids it.
+</div>
+<div class="callout">
+  <strong>Insight #3 — PG&amp;E EV Fleet is the long pole at Site B.</strong> Permit done in 20 days, utility make-ready takes 4 months. Apply by 6/30/2026.
+</div>
+<div class="callout">
+  <strong>Insight #4 — CertainTeed access = ~$1M cost swing.</strong> Behind-the-meter pathway saves $1.0M–$2.3M versus virgin-site MV extension.
+</div>
+
+<div class="footer">
+  <span><strong>Prepared by Jason Kerrigan</strong> · 2026-06-24 · Confidential working draft</span>
+  <span>Sources: Tesla · NV Energy · PG&amp;E · Clark Co Assessor · Kern Co Assessor · BLM</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tesla Semi Site Feasibility — 11x17 Briefing</title>
+<style>
+  @page {
+    size: 17in 11in landscape;  /* Tabloid / Ledger — explicit landscape */
+    margin: 0.4in;
+  }
+  @page :first { size: 17in 11in landscape; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  body {
+    width: 17in;
+    height: 11in;
+    padding: 0.4in;
+    font-size: 9pt;
+    line-height: 1.3;
+    overflow: hidden;
+    page-break-after: avoid;
+  }
+  h1 {
+    font-size: 22pt;
+    margin: 0 0 2pt 0;
+    color: #b00020;
+    letter-spacing: -0.3pt;
+  }
+  h2 {
+    font-size: 12pt;
+    margin: 0 0 4pt 0;
+    padding: 3pt 6pt;
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 2pt;
+  }
+  h3 {
+    font-size: 10pt;
+    margin: 6pt 0 3pt 0;
+    color: #b00020;
+    border-bottom: 1pt solid #b00020;
+    padding-bottom: 1pt;
+  }
+  .meta {
+    font-size: 8pt;
+    color: #555;
+    margin-bottom: 8pt;
+    border-bottom: 1.5pt solid #1a1a1a;
+    padding-bottom: 4pt;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10pt;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+    margin-top: 8pt;
+  }
+  .card {
+    border: 1pt solid #ccc;
+    border-radius: 3pt;
+    padding: 6pt 8pt;
+    background: #fafafa;
+    break-inside: avoid;
+  }
+  .card-accent { border-left: 4pt solid #b00020; }
+  .card-good { border-left: 4pt solid #2e7d32; background: #f1f8f1; }
+  .card-warn { border-left: 4pt solid #ed6c02; background: #fff8f0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin-top: 3pt;
+  }
+  th, td {
+    text-align: left;
+    padding: 2pt 4pt;
+    border-bottom: 0.5pt solid #ddd;
+    vertical-align: top;
+  }
+  th {
+    background: #1a1a1a;
+    color: #fff;
+    font-weight: 600;
+    font-size: 7.5pt;
+  }
+  tr:nth-child(even) td { background: #f5f5f5; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill {
+    display: inline-block;
+    padding: 1pt 5pt;
+    border-radius: 8pt;
+    font-size: 7pt;
+    font-weight: 600;
+    color: #fff;
+  }
+  .pill-best { background: #2e7d32; }
+  .pill-strong { background: #558b2f; }
+  .pill-mod { background: #ed6c02; }
+  .pill-weak { background: #b71c1c; }
+  ol, ul { margin: 2pt 0 4pt 14pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+  .kpi {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 3pt 0;
+    border-bottom: 0.5pt dotted #aaa;
+  }
+  .kpi-val {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #b00020;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl { font-size: 8pt; color: #444; max-width: 60%; }
+  .flow {
+    font-size: 8pt;
+    line-height: 1.4;
+  }
+  .flow-step {
+    display: flex;
+    gap: 6pt;
+    margin-bottom: 4pt;
+  }
+  .flow-num {
+    flex: 0 0 18pt;
+    height: 18pt;
+    border-radius: 50%;
+    background: #b00020;
+    color: #fff;
+    text-align: center;
+    line-height: 18pt;
+    font-weight: 700;
+    font-size: 9pt;
+  }
+  .flow-body { flex: 1; }
+  .flow-body strong { color: #b00020; }
+  .footer {
+    margin-top: 8pt;
+    padding-top: 4pt;
+    border-top: 1pt solid #1a1a1a;
+    font-size: 7pt;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+  }
+  .small { font-size: 7.5pt; }
+  .checkbox {
+    display: inline-block;
+    width: 8pt;
+    height: 8pt;
+    border: 1pt solid #1a1a1a;
+    margin-right: 4pt;
+    vertical-align: middle;
+  }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Tesla Semi Charging — Site Feasibility Briefing</h1>
+<div class="meta">
+  Prepared by Jason Kerrigan &nbsp;|&nbsp; 2026-06-24 &nbsp;|&nbsp;
+  Sites: Blue Diamond NV (CertainTeed complex) &amp; McFarland CA (Whisler Rd) &nbsp;|&nbsp;
+  Megacharger 1.2 MW &nbsp;|&nbsp; Basecharger 125 kW &nbsp;|&nbsp; Tesla minimum order = 2 posts per site
+</div>
+
+<!-- TOP ROW: KPIs -->
+<div class="grid">
+  <div class="card card-accent">
+    <h3>Megacharger Power — In Plain Language</h3>
+    <div class="kpi"><span class="kpi-lbl">Peak draw per post</span><span class="kpi-val">1.2 MW</span></div>
+    <div class="kpi"><span class="kpi-lbl">Homes' avg load = 1 post</span><span class="kpi-val">~1,000</span></div>
+    <div class="kpi"><span class="kpi-lbl">Homes' avg load = 2 posts (min site)</span><span class="kpi-val">~2,000</span></div>
+    <div class="kpi"><span class="kpi-lbl">Annual energy, 2 posts @ 20% duty</span><span class="kpi-val">4.2 GWh</span></div>
+    <div class="kpi"><span class="kpi-lbl">= Homes/yr of electricity</span><span class="kpi-val">~390</span></div>
+  </div>
+
+  <div class="card card-accent">
+    <h3>Tesla Semi Charger Pricing</h3>
+    <table>
+      <tr><th>Product</th><th>Power</th><th>Use</th><th class="num">Hardware</th></tr>
+      <tr><td>Megacharger (2 posts)</td><td>1.2 MW ea.</td><td>Public / route</td><td class="num">$188,000</td></tr>
+      <tr><td>Basecharger</td><td>125 kW</td><td>Depot / overnight</td><td class="num">$40,000</td></tr>
+      <tr><td colspan="4" class="small">+ $0.08/kWh Tesla fee on revenue-generating sites. Excludes tax &amp; installation.</td></tr>
+    </table>
+    <h3 style="margin-top:6pt;">Order Portal</h3>
+    <div class="small">tesla.com/semi-charger-for-business/get<br/>Tesla assigns a Design Engineer after submission.</div>
+  </div>
+
+  <div class="card card-accent">
+    <h3>Updated Cost Estimates</h3>
+    <table>
+      <tr><th>Scenario</th><th class="num">Low</th><th class="num">High</th></tr>
+      <tr><td>Site A — 2× Megacharger, tap CertainTeed</td><td class="num">$438k</td><td class="num">$1.7M</td></tr>
+      <tr><td>Site A — 2× Basecharger only</td><td class="num">$75k</td><td class="num">$215k</td></tr>
+      <tr><td>Site B — Mega + Base, PG&amp;E EV Fleet</td><td class="num">$700k</td><td class="num">$1.5M</td></tr>
+      <tr><td>Site B — 4× Basechargers (depot)</td><td class="num">$290k</td><td class="num">$610k</td></tr>
+    </table>
+    <div class="small" style="margin-top:4pt;"><strong>Key swing factor:</strong> if you control CertainTeed parcels, ~$1M savings vs. virgin-site MV upgrade.</div>
+  </div>
+</div>
+
+<!-- MIDDLE ROW: TWO SITES -->
+<div class="grid-2">
+  <div class="card">
+    <h2>SITE A — Blue Diamond / NV-159, Las Vegas</h2>
+    <div class="small" style="margin-bottom:4pt;">13500 Blue Diamond Rd area &nbsp;|&nbsp; Clark County "CC Redrock" jurisdiction &nbsp;|&nbsp; NV Energy &nbsp;|&nbsp; 11 parcels / ~367 acres total</div>
+
+    <h3>Parcel Inventory (from your screenshots)</h3>
+    <table>
+      <tr><th>APN</th><th>Owner</th><th class="num">Acres</th><th>Suitability</th></tr>
+      <tr><td>17508501003</td><td>CertainTeed Gypsum Mfg Inc</td><td class="num">74.4</td><td><span class="pill pill-best">BEST</span> Main plant, MV service</td></tr>
+      <tr><td>17504000002</td><td>CertainTeed Gypsum Mfg Inc</td><td class="num">10.0</td><td><span class="pill pill-best">BEST</span> Adjacent to plant</td></tr>
+      <tr><td>17505801002</td><td>CertainTeed Gypsum Mfg Inc</td><td class="num">40.0</td><td><span class="pill pill-strong">STRONG</span> Buffer, solar+battery</td></tr>
+      <tr><td>17508601001</td><td>Satico Bay LLC (13500 BD)</td><td class="num">27.4</td><td><span class="pill pill-strong">STRONG</span> 2024 buy, plant-adj.</td></tr>
+      <tr><td>17507601003</td><td>Gypsum Resources LLC</td><td class="num">18.9</td><td><span class="pill pill-mod">MODERATE</span> Litigation history</td></tr>
+      <tr><td>17507601005</td><td>Gypsum Resources LLC</td><td class="num">16.3</td><td><span class="pill pill-mod">MODERATE</span></td></tr>
+      <tr><td>17508201002</td><td>Gypsum Resources LLC</td><td class="num">24.1</td><td><span class="pill pill-mod">MODERATE</span></td></tr>
+      <tr><td>17508601002</td><td>Gypsum Resources LLC</td><td class="num">9.0</td><td><span class="pill pill-mod">MODERATE</span></td></tr>
+      <tr><td>17508701002</td><td>Gypsum Resources X LLC</td><td class="num">77.0</td><td><span class="pill pill-mod">MODERATE</span> Largest GR parcel</td></tr>
+      <tr><td>17509000004</td><td>Red Rock Memorial Park LLC</td><td class="num">36.6</td><td><span class="pill pill-weak">WEAK</span> Planned cemetery</td></tr>
+      <tr><td>17509000005</td><td>Red Rock Memorial Park LLC</td><td class="num">34.1</td><td><span class="pill pill-weak">WEAK</span> Planned cemetery</td></tr>
+    </table>
+
+    <h3>Power Verdict</h3>
+    <div class="small">
+      <strong>YES — power in reach, likely already on site.</strong>
+      CertainTeed wallboard plant (op. since 1942) draws ~6–10 MW continuous: 7 calciners, 6 dryers, 2 paper heaters, mill, conveyors.
+      A 2-post Megacharger (2.4 MW peak) = ~25–30% of existing plant load.
+      Primary medium-voltage service (12.47 or 25 kV) is virtually guaranteed on APN 17508501003.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>SITE B — 32101 Whisler Rd, McFarland CA</h2>
+    <div class="small" style="margin-bottom:4pt;">APN 060-251-25-00-1 &nbsp;|&nbsp; Kern County / McFarland (M-1/M-2 industrial) &nbsp;|&nbsp; PG&amp;E &nbsp;|&nbsp; 6,000 sqft / built 1965</div>
+
+    <h3>Status &amp; Strengths</h3>
+    <ul class="small">
+      <li>Owner: Smith Family Trust; operating tenant: Gypsum Resources / "McFarland Depot"</li>
+      <li>Listed in <strong>Kern EV Charging Station Blueprint</strong> as shovel-ready</li>
+      <li>CA state-streamlined permitting under AB 1236 / AB 970 — 20-day decision window</li>
+      <li>Eligible for <strong>PG&amp;E EV Fleet</strong> program (utility-funded make-ready)</li>
+    </ul>
+
+    <div class="card card-warn" style="margin-top:6pt;">
+      <strong style="color:#ed6c02;">⏰ TIME-CRITICAL:</strong>
+      <strong>PG&amp;E EV Fleet program waitlist closes <u>June 30, 2026</u> (6 days).</strong>
+      Apply via energyinsight.pge.com/EVFleet. Free optionality — no commitment.
+    </div>
+
+    <h3>Power Verdict</h3>
+    <div class="small">
+      <strong>YES — feasible with standard PG&amp;E industrial service upgrade.</strong>
+      Existing 480V 3-phase suitable for Basechargers today. Megacharger requires MV upgrade (12 kV), but PG&amp;E EV Fleet program covers utility-side make-ready at no cost to enrolled customers.
+    </div>
+
+    <h3>Permitting Contacts</h3>
+    <table>
+      <tr><th>Agency</th><th>Contact</th></tr>
+      <tr><td>McFarland Planning Dept</td><td>(661) 792-3091 · 401 W Kern Ave</td></tr>
+      <tr><td>PG&amp;E EV Fleet Advisory</td><td>EVFleetAdvisoryServices@pge.com</td></tr>
+      <tr><td>PG&amp;E New Business</td><td>1-877-743-7782</td></tr>
+      <tr><td>CALeVIP (hardware grants)</td><td>calevip.org</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- BOTTOM ROW: ACTION FLOW + CHECKLIST + CONTACTS -->
+<div class="grid" style="margin-top:10pt;">
+  <div class="card">
+    <h2>Decision Flow</h2>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-num">1</div><div class="flow-body"><strong>Confirm parcel control.</strong> CertainTeed parcels = gold mine. Gypsum Resources = political baggage. Memorial Park = unsuitable.</div></div>
+      <div class="flow-step"><div class="flow-num">2</div><div class="flow-body"><strong>Submit PG&amp;E EV Fleet waitlist application</strong> for Site B by 6/30/2026. Free, no commitment.</div></div>
+      <div class="flow-step"><div class="flow-num">3</div><div class="flow-body"><strong>Contact Saint-Gobain / CertainTeed</strong> about behind-the-meter sublease at 13500 Blue Diamond Rd.</div></div>
+      <div class="flow-step"><div class="flow-num">4</div><div class="flow-body"><strong>Send NV Energy will-serve request</strong> with confirmed APNs and "tap existing industrial service" angle.</div></div>
+      <div class="flow-step"><div class="flow-num">5</div><div class="flow-body"><strong>Submit Tesla Semi Charging for Business form</strong> for both sites (2-post minimum each).</div></div>
+      <div class="flow-step"><div class="flow-num">6</div><div class="flow-body"><strong>Tesla Design Engineer</strong> returns site-specific single-line diagrams and clearance requirements.</div></div>
+      <div class="flow-step"><div class="flow-num">7</div><div class="flow-body"><strong>Permit filings:</strong> Clark County (Site A, scenic byway review) &amp; McFarland (Site B, streamlined CA process).</div></div>
+      <div class="flow-step"><div class="flow-num">8</div><div class="flow-body"><strong>Construction → Commissioning → Live.</strong> Total realistic timeline: 6–10 months from order.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>This-Week Action Checklist</h2>
+    <div class="small">
+      <p><span class="checkbox"></span> Confirm which Blue Diamond parcels you actually control or can negotiate access to</p>
+      <p><span class="checkbox"></span> Verify Whisler Rd ownership / lease arrangement (Site B)</p>
+      <p><span class="checkbox"></span> <strong style="color:#b00020;">Submit PG&amp;E EV Fleet waitlist application before 6/30/2026</strong></p>
+      <p><span class="checkbox"></span> Phone NV Energy Builder Services: (702) 402-2900 — ask for commercial project coordinator</p>
+      <p><span class="checkbox"></span> Email NV Energy EV team: EV@nvenergy.com</p>
+      <p><span class="checkbox"></span> Email PG&amp;E EV Fleet Advisory: EVFleetAdvisoryServices@pge.com</p>
+      <p><span class="checkbox"></span> Identify Saint-Gobain / CertainTeed real estate or operations contact for behind-the-meter discussion</p>
+      <p><span class="checkbox"></span> Submit Tesla Semi Charging for Business form for both sites</p>
+      <p><span class="checkbox"></span> Phone McFarland Planning Dept (661) 792-3091 — confirm M-1/M-2 zoning for Site B</p>
+      <p><span class="checkbox"></span> Pull Clark County Assessor parcel maps for all 11 Blue Diamond APNs</p>
+      <p><span class="checkbox"></span> Schedule licensed EE site walk at Site A to inventory existing transformer/yard substation</p>
+      <p><span class="checkbox"></span> Check CALeVIP (calevip.org) for active Central Valley funding rounds</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Quick-Reference Contacts &amp; Costs</h2>
+    <table>
+      <tr><th colspan="2">Key Numbers</th></tr>
+      <tr><td>Megacharger peak</td><td class="num">1.2 MW / post</td></tr>
+      <tr><td>Tesla minimum order</td><td class="num">2 posts / site</td></tr>
+      <tr><td>2-post hardware</td><td class="num">$188,000</td></tr>
+      <tr><td>Basecharger hardware</td><td class="num">$40,000</td></tr>
+      <tr><td>Revenue site fee</td><td class="num">$0.08 / kWh</td></tr>
+      <tr><td>Annual energy (2 posts, 20%)</td><td class="num">4.2 GWh</td></tr>
+      <tr><td>= Home-equivalents / yr</td><td class="num">~390</td></tr>
+    </table>
+
+    <h3>Pathways for Tapping Power (Site A)</h3>
+    <table>
+      <tr><th>Pathway</th><th class="num">Utility cost</th></tr>
+      <tr><td>1. Behind-the-meter sub-tap (CertainTeed)</td><td class="num">$100k–$300k</td></tr>
+      <tr><td>2. New NV Energy drop on adjacent parcel</td><td class="num">$200k–$600k</td></tr>
+      <tr><td>3. Virgin-site MV extension (worst case)</td><td class="num">$500k–$2.5M</td></tr>
+    </table>
+
+    <h3>Charger Owner-Operator Comparison</h3>
+    <ul class="small">
+      <li><strong>Basecharger:</strong> 125 kW · $40k · standard 480V · low risk · depot use</li>
+      <li><strong>Megacharger:</strong> 1.2 MW · $94k/post · MV service · public route · revenue model</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer">
+  <span>Tesla Semi Site Feasibility — Blue Diamond NV + McFarland CA &nbsp;|&nbsp; <strong>Prepared by Jason Kerrigan</strong> &nbsp;|&nbsp; 2026-06-24 &nbsp;|&nbsp; Confidential working draft</span>
+  <span>Sources: Tesla, NV Energy, PG&amp;E, Clark County Assessor, Kern County Assessor, Clark County DAQ, BLM Greenlink West POD</span>
+</div>
+
+</body>
+</html>

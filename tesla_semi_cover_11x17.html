@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Cover</title>
+<style>
+  @page { size: 17in 11in landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 17in; height: 11in; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #fff; overflow: hidden; }
+  body {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 40%, #b00020 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.8in 1.2in;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; font-size: 11pt; letter-spacing: 2pt; text-transform: uppercase; opacity: 0.85; }
+  .topbar .right { color: #ff6b6b; font-weight: 700; }
+  .accent { width: 4in; height: 4pt; background: #b00020; margin-bottom: 18pt; }
+  .title { font-size: 64pt; font-weight: 900; line-height: 1; letter-spacing: -2pt; }
+  .title em { color: #ff6b6b; font-style: normal; }
+  .subtitle { font-size: 22pt; font-weight: 300; margin-top: 16pt; max-width: 12in; line-height: 1.25; opacity: 0.92; }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24pt; margin-top: 36pt; }
+  .meta-item { border-left: 3pt solid #b00020; padding-left: 12pt; }
+  .meta-label { font-size: 9pt; text-transform: uppercase; letter-spacing: 1.5pt; opacity: 0.7; margin-bottom: 4pt; }
+  .meta-val { font-size: 14pt; font-weight: 600; }
+  .footer { display: flex; justify-content: space-between; align-items: flex-end; }
+  .prepared { font-size: 11pt; opacity: 0.85; }
+  .prepared strong { display: block; font-size: 22pt; font-weight: 700; color: #fff; margin-top: 4pt; letter-spacing: -0.5pt; }
+  .seal { font-size: 9pt; text-transform: uppercase; letter-spacing: 2pt; opacity: 0.7; text-align: right; }
+  .seal .conf { color: #ff6b6b; font-weight: 700; font-size: 11pt; }
+</style></head>
+<body>
+  <div>
+    <div class="topbar">
+      <span>Tesla Semi · Site Feasibility</span>
+      <span class="right">CONFIDENTIAL · WORKING DRAFT</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="accent"></div>
+    <div class="title">Tesla Semi<br/><em>Site Feasibility</em></div>
+    <div class="subtitle">Megacharger &amp; Basecharger deployment analysis for two candidate sites in Nevada and California — power, parcels, permitting, and pathway to operational.</div>
+
+    <div class="meta">
+      <div class="meta-item">
+        <div class="meta-label">Site A</div>
+        <div class="meta-val">Blue Diamond NV<br/>13500 Blue Diamond Rd</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Site B</div>
+        <div class="meta-val">McFarland CA<br/>32101 Whisler Rd</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Capex Range</div>
+        <div class="meta-val">$438K – $3.2M<br/>per site</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Peak Load</div>
+        <div class="meta-val">2.4 MW<br/>2-post site</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="prepared">
+      PREPARED BY
+      <strong>Jason Kerrigan</strong>
+    </div>
+    <div class="seal">
+      June 24, 2026<br/>
+      <span class="conf">VERSION 1.0</span>
+    </div>
+  </div>
+</body>
+</html>
